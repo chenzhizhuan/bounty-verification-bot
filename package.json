@@ -1,0 +1,7 @@
+{
+  "name": "bounty-verification-bot",
+  "version": "1.0.0",
+  "description": "Auto-verifies GitHub Bounty claims",
+  "main": "src/verify.js",
+  "type": "module"
+}

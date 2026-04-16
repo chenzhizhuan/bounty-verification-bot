@@ -1,0 +1,17 @@
+name: Bounty Verification Bot
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run verification
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUSTCHAIN_NODE_URL: ${{ secrets.RUSTCHAIN_NODE_URL || 'http://50.28.86.153:8099' }}
+        run: node src/verify.js
